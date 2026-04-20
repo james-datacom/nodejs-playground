@@ -1,0 +1,24 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  Id           String   @id @default(uuid()) @db.UniqueIdentifier
+  Firstname    String   @db.NVarChar(100)
+  Lastname     String   @db.NVarChar(100)
+  Username     String   @unique @db.NVarChar(100)
+  Email        String   @unique @db.NVarChar(255)
+  IsActive     Boolean  @default(true)
+  CreatedAt    DateTime @default(now())
+  ModifiedDate DateTime @updatedAt
+
+  @@map("User")
+}
